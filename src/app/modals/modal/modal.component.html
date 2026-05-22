@@ -1,0 +1,86 @@
+<div class="modal-header">
+  <h4 class="modal-title pull-left">{{ title }}</h4>
+  <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+<form [formGroup]="taskForm">
+  <div class="modal-body">
+
+    <div class="input-group mb-3">
+      <span class="input-group-text"><i class="bi bi-clipboard-check"></i></span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter task name"
+        formControlName="taskName"
+      />
+      <div class="form-text text-danger w-100">
+        <ng-container *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
+          This field is required.
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="input-group mb-3">
+      <span class="input-group-text"><i class="bi bi-tags"></i></span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter related tags"
+        formControlName="tags"
+      />
+      <div class="form-text text-danger w-100">
+        <ng-container *ngIf="taskForm.get('tags')?.hasError('required') && taskForm.get('tags')?.touched">
+          This field is required.
+        </ng-container>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6 mb-3">
+        <label class="form-label">Task Due Date </label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+          <input
+            type="date"
+            class="form-control"
+            formControlName="dueDate"
+          />
+          <div class="form-text text-danger w-100">
+            <ng-container *ngIf="taskForm.get('dueDate')?.hasError('required') && taskForm.get('dueDate')?.touched">
+              This field is required.
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 mb-3">
+        <label class="form-label">Is Task Completed ?</label>
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            formControlName="isCompleted"
+          >
+        </div>
+      </div>
+    </div>
+    <div class="formGroup">
+      <label class="form-label">Task Due Date</label>
+      <textarea
+        class="form-control"
+        placeholder="Enter task description"
+        formControlName="taskDescription"
+      ></textarea>
+      <div class="form-text text-danger w-100">
+        <ng-container *ngIf="taskForm.get('description')?.hasError('required') && taskForm.get('description')?.touched">
+          This field is required.
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer justify-content-end">
+    <button type="button" class="btn btn-outline-secondary" (click)="bsModalRef.hide()">{{closeBtnName}}</button>
+    <button type="submit" class="btn btn-success" (click)="handleSaveOrUpdate()">{{actionBtnName}}</button>
+  </div>
+</form>

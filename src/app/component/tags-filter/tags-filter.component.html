@@ -1,0 +1,13 @@
+
+<div class="row filter-container" *ngIf="tags.length > 0">
+  <div class="col-12 d-flex justify-content-between">
+      <span
+        class="badge bg-light bg-success cursor-pointer text-dark"
+        *ngFor="let tag of tags"
+        (click)="onSelectTag(tag)"
+        [ngClass]="{'active-tag': isActiveTag===tag}"
+        >
+        {{tag}}
+      </span>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<app-filter [tags]="tags" (onFilterApplied)="applyFilters($event)"/>
+
+<app-tags-filter [tags]="tags" (selectedTags)="filterBytags($event)"/>
+
+<div class="row filter-container position-relative">
+  <div class="position-absolute w-auto add-task-icon" (click)="openAddModal()"><i class="bi bi-plus-circle-dotted"></i></div>
+  <div class="col-sm-12 col-md-6 col-lg-4 g-3" *ngFor="let task of taskList">
+    <div class="card card-box-shadow m-2">
+      <div class="card-body">
+        <div class="d-flex justify-content-center position-relative">
+          <span
+              class="badge position-absolute task-status cursor-pointer"
+              appTaskStatus
+              [isCompleted]="task.isCompleted"
+              [dueDate]="task.dueDate">
+            >
+          </span>
+          <span
+            class="badge position-absolute trash-icon cursor-pointer"
+            (click)="deleteTask(task.itemId)"
+          >
+            <i class="bi bi-trash3"></i>
+          </span>
+        </div>
+        <h5 class="card-title text-truncate mb-0 text-success" (click)="openEditModal(task)">{{task.taskName}}</h5>
+        <small class="text-muted">Created on- {{task.createdOn | date: 'MMM d, y'}}</small>
+        <p class="card-text mt-3 text-truncate-two-line">{{task.taskDescription}}</p>
+        <div class="d-flex justify-content-between">
+          <span class="badge text-bg-primary">Due: {{task.dueDate | date: 'MMM d, y'}}</span>
+          <span class="badge text-bg-success" *ngIf="task.isCompleted">Completed: {{task.completedOn | date: 'MMM d, y'}}</span>
+          <span class="badge rounded-pill text-bg-success">
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

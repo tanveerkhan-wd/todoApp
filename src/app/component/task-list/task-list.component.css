@@ -1,0 +1,23 @@
+.task-status {
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    top:-22px;
+    right: -10px;
+}
+.trash-icon {
+    color: #fff;
+    background-color: #f44336;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    top:-22px;
+    right: 30px;
+}
+.card-title {
+  cursor: pointer;
+}
+.cursor-pointer{
+  cursor: pointer;
+}
